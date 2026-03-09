@@ -26,17 +26,9 @@ npm run build
 
 Generated static files are written to `out/`.
 
-## GitHub Pages deployment
+## Deployment
 
-This repo includes a workflow at `.github/workflows/deploy.yml` that deploys on every push to `main`.
-
-1. Push this repository to GitHub.
-2. In GitHub: `Settings` -> `Pages`.
-3. Under `Build and deployment`, set `Source` to **GitHub Actions**.
-4. Push to `main` (or run the workflow manually from the Actions tab).
-
-The site will be published at:
-`https://<your-github-username>.github.io/<repo-name>/`
+Deploy manually using the exported `out/` directory on your preferred host.
 
 ## Tech stack
 
