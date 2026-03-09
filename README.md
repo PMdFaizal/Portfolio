@@ -1,58 +1,45 @@
-# Faizal — Portfolio
+# Faizal Portfolio
 
-Portfolio built with **Next.js 14**, **React**, and **Tailwind CSS**. Deploy-ready for Vercel, Netlify, or any static host.
+Personal portfolio built with **Next.js 14**, **React**, and **Tailwind CSS** using static export (`out/`).
 
-## Setup
+## Repository
 
-1. **Install dependencies**
+GitHub: [https://github.com/PMdFaizal/Portfolio](https://github.com/PMdFaizal/Portfolio)
+
+## Local setup
+
+1. Install dependencies:
    ```bash
    npm install
    ```
-
-2. **Add your headshot**  
-   Copy your profile image to:
-   ```text
-   public/assets/faizal-headshot.png
-   ```
-   (If you had one in the old `assets/` folder, copy it into `public/assets/`.)
-
-3. **Run locally**
+2. Run locally:
    ```bash
    npm run dev
    ```
-   Open [http://localhost:3000](http://localhost:3000).
+3. Open `http://localhost:3000`.
 
-## Build (static export)
+## Production build
 
 ```bash
 npm run build
 ```
 
-Output is in the `out/` folder. You can upload `out/` to any static host.
+Generated static files are written to `out/`.
 
-## Deploy
+## GitHub Pages deployment
 
-### Vercel (recommended)
+This repo includes a workflow at `.github/workflows/deploy.yml` that deploys on every push to `main`.
 
-1. Push this repo to GitHub.
-2. Go to [vercel.com](https://vercel.com) → **Add New** → **Project** → import your repo.
-3. Leave build settings as default (Next.js). Click **Deploy**.
-4. Your site will be live at `https://your-project.vercel.app`.
+1. Push this repository to GitHub.
+2. In GitHub: `Settings` -> `Pages`.
+3. Under `Build and deployment`, set `Source` to **GitHub Actions**.
+4. Push to `main` (or run the workflow manually from the Actions tab).
 
-### Netlify
-
-1. Push to GitHub. In Netlify: **Add new site** → **Import from Git** → choose repo.
-2. Build command: `npm run build`  
-   Publish directory: `out`
-3. Deploy.
-
-### Other hosts
-
-After `npm run build`, upload the contents of the `out/` directory to any static hosting (GitHub Pages, Cloudflare Pages, etc.).
+The site will be published at:
+`https://<your-github-username>.github.io/<repo-name>/`
 
 ## Tech stack
 
-- **Next.js 14** (App Router)
-- **React 18**
-- **Tailwind CSS**
-- Static export for easy deployment
+- Next.js 14 (App Router)
+- React 18
+- Tailwind CSS

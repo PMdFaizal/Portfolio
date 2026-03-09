@@ -1,0 +1,24 @@
+/* Enhanced Animations */
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.shimmer-effect { position: relative; overflow: hidden; }
+.shimmer-effect::after { content: ""; position: absolute; top: 0; left: -200%; width: 200%; height: 100%; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%); animation: shimmer 3s infinite; }
+@keyframes aurora-pulse { 0%, 100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+.aurora-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(ellipse 80% 50% at 20% 20%, rgba(40,215,197,0.08) 0%, transparent 50%), radial-gradient(ellipse 60% 40% at 80% 80%, rgba(168,85,247,0.06) 0%, transparent 50%), radial-gradient(ellipse 50% 30% at 50% 50%, rgba(255,138,61,0.04) 0%, transparent 50%); animation: aurora-pulse 15s ease-in-out infinite; }
+@keyframes gradient-text { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.text-gradient-animated { background: linear-gradient(135deg, var(--accent) 0%, var(--violet) 50%, var(--accent) 100%); background-size: 200% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: gradient-text 5s ease infinite; }
+@keyframes neon-pulse { 0% { text-shadow: 0 0 5px rgba(40,215,197,0.5), 0 0 10px rgba(40,215,197,0.3), 0 0 20px rgba(40,215,197,0.2); } 100% { text-shadow: 0 0 10px rgba(40,215,197,0.7), 0 0 20px rgba(40,215,197,0.5), 0 0 40px rgba(40,215,197,0.3); } }
+.text-neon-glow { text-shadow: 0 0 5px rgba(40,215,197,0.5), 0 0 10px rgba(40,215,197,0.3), 0 0 20px rgba(40,215,197,0.2); animation: neon-pulse 2s ease-in-out infinite alternate; }
+:root { --purple: #a855f7; --purple-soft: rgba(168,85,247,0.15); --purple-glow: rgba(168,85,247,0.3); --gradient-primary: linear-gradient(135deg, #28d7c5 0%, #a855f7 50%, #ff8a3d 100%); }
+.text-purple { color: var(--purple); }
+.bg-purple-soft { background-color: var(--purple-soft); }
+.border-purple { border-color: var(--purple); }
+.shadow-purple-glow { box-shadow: 0 0 20px var(--purple-glow); }
+.text-gradient { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.glow-on-hover { transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.glow-on-hover:hover { box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 30px rgba(40,215,197,0.15); border-color: rgba(40,215,197,0.3); }
+.btn-primary:hover, .btn-secondary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(40,215,197,0.2), 0 0 20px rgba(40,215,197,0.1); }
+.btn-ghost:hover { background: rgba(40,215,197,0.1); border-color: rgba(40,215,197,0.3); }
+.nav-link:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(40,215,197,0.15); }
+.trust-chip:hover { background: rgba(40,215,197,0.1); border-color: rgba(40,215,197,0.3); transform: scale(1.05); }
+.tech-showcase-item:hover { background: rgba(40,215,197,0.08); border-color: rgba(40,215,197,0.25); transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 20px rgba(0,0,0,0.2), 0 0 15px rgba(40,215,197,0.1); }
+@media (prefers-reduced-motion: reduce) { .aurora-overlay, .shimmer-effect::after, .text-gradient-animated { animation: none !important; } }

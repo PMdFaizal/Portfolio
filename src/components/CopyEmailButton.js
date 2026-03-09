@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useLanguage } from '@/components/LanguageContext';
 
-export default function CopyEmailButton({ email }) {
+export default function CopyEmailButton({ email, className = '' }) {
+  const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -32,7 +34,7 @@ export default function CopyEmailButton({ email }) {
     <motion.button
       type="button"
       onClick={copy}
-      className="btn-secondary inline-flex items-center gap-2"
+      className={`btn-secondary inline-flex items-center gap-2 ${className}`.trim()}
       whileHover={{
         scale: 1.02,
         transition: { type: 'spring', stiffness: 220, damping: 24, mass: 0.8 },
@@ -41,7 +43,7 @@ export default function CopyEmailButton({ email }) {
         scale: 0.98,
         transition: { type: 'spring', stiffness: 220, damping: 24, mass: 0.8 },
       }}
-      aria-label="Copy email"
+      aria-label={t.contact.copyEmail}
     >
       <span className="inline-flex items-center justify-center w-8 h-8 rounded-md bg-accent/10 border border-accent/20 text-accent">
         {copied ? '✓' : '⧉'}
@@ -56,7 +58,7 @@ export default function CopyEmailButton({ email }) {
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.18 }}
             >
-              Copied!
+              {t.contact.copied}
             </motion.span>
           ) : (
             <motion.span
@@ -66,7 +68,7 @@ export default function CopyEmailButton({ email }) {
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.18 }}
             >
-              Copy email
+              {t.contact.copyEmail}
             </motion.span>
           )}
         </AnimatePresence>

@@ -14,7 +14,7 @@ const SLUGS = {
   Databricks: 'databricks',
 };
 
-const COLOR = 'a78bfa'; // accent
+const COLOR = '28d7c5'; // accent
 
 export function TechIcon({ name, className = 'w-7 h-7' }) {
   const slug = SLUGS[name];
@@ -36,11 +36,11 @@ export function TechIcon({ name, className = 'w-7 h-7' }) {
           <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
             <defs>
               <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#a78bfa" stop-opacity="0.9"/>
-                <stop offset="1" stop-color="#818cf8" stop-opacity="0.9"/>
+                <stop offset="0" stop-color="#28d7c5" stop-opacity="0.9"/>
+                <stop offset="1" stop-color="#ff8a3d" stop-opacity="0.9"/>
               </linearGradient>
             </defs>
-            <rect x="4" y="4" width="48" height="48" rx="14" fill="rgba(167,139,250,0.08)" stroke="rgba(167,139,250,0.25)"/>
+            <rect x="4" y="4" width="48" height="48" rx="14" fill="rgba(40,215,197,0.08)" stroke="rgba(40,215,197,0.28)"/>
             <rect x="10" y="10" width="36" height="36" rx="12" fill="url(#g)" opacity="0.18"/>
             <text x="28" y="33" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#e4e4e7">${String(
               name
